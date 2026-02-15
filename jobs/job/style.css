@@ -268,17 +268,46 @@ body {
     margin-top: auto; /* push CTA to the bottom so cards align */
     display: flex;
     gap: 8px;
-}
-.job .apply-btn{
-    margin-left: auto;
-    padding: 8px 12px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-}
+    }
+    .btn{
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.2px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform .14s ease, box-shadow .14s ease, opacity .12s ease;
+    }
+    .btn:focus{ outline: 3px solid rgba(37,99,235,0.12); outline-offset: 2px; }
+    .btn + .btn{ margin-left: 8px; }
+    .btn-outline{
+        background: transparent;
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        padding: 8px 12px;
+    }
+    .btn-outline:hover{
+        background: rgba(37,99,235,0.06);
+        transform: translateY(-2px);
+    }
+    .btn-primary{
+        background: linear-gradient(90deg,var(--accent),var(--accent-2));
+        color: white;
+        padding: 9px 14px;
+        box-shadow: 0 8px 22px rgba(37,99,235,0.12);
+    }
+    .btn-primary:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(37,99,235,0.16);
+    }
+
+
+    /* legacy class used earlier */
+    .apply-btn{ display: inline-block; padding: 8px 12px; border-radius: 8px; background: linear-gradient(90deg,var(--accent),var(--accent-2)); color: #fff; border: none; cursor: pointer; }
 
 /* Show More Button */
 #showMore{
