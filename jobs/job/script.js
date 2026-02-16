@@ -10,6 +10,7 @@ var requestOptions = {
 fetch("https://www.arbeitnow.com/api/job-board-api", requestOptions)
   .then(response => response.json())
   .then(data => {
+    console.log(data);
 
         const posted = JSON.parse(localStorage.getItem('postedJobs') || '[]');
         const remote = Array.isArray(data.data) ? data.data : [];
@@ -98,7 +99,8 @@ function searchJobs() {
 const searchBtn = document.getElementById('searchBtn');
 if(searchBtn) searchBtn.addEventListener('click', searchJobs);
 const clearBtn = document.getElementById('clearBtn');
-if(clearBtn) clearBtn.addEventListener('click', function(){ document.getElementById('searchInput').value = ''; currentJobs = alljobs.slice(); visibleJobs = 6; loadMore(currentJobs); });
+if(clearBtn) clearBtn.addEventListener('click', function()
+    { document.getElementById('searchInput').value = ''; currentJobs = alljobs.slice(); visibleJobs = 6; loadMore(currentJobs); });
 
 // allow Enter key on search input
 const searchInputEl = document.getElementById('searchInput');
